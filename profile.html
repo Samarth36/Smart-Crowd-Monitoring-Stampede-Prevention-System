@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - TrinetraX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      background-image: 
+        radial-gradient(at 20% 30%, rgba(120, 119, 198, 0.15) 0px, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 40% 20%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+        linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+      animation: backgroundShift 15s ease infinite;
+      z-index: 0;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+      animation: float 20s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.8; }
+      50% { transform: translateY(-100vh) translateX(100px) rotate(360deg) scale(1.5); opacity: 0.6; }
+      90% { opacity: 0.8; }
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 80px;
+      height: 100vh;
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid rgba(139, 92, 246, 0.3);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      overflow: hidden;
+      box-shadow: 4px 0 40px rgba(0, 0, 0, 0.5), inset -1px 0 0 rgba(139, 92, 246, 0.1);
+    }
+
+    .sidebar:hover {
+      width: 280px;
+    }
+
+    .sidebar-content {
+      padding: 30px 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-section {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.4;
+      text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .sidebar:hover .logo-text {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-menu {
+      flex: 1;
+      padding: 0 15px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .nav-menu::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .nav-menu::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 16px 20px;
+      margin: 8px 0;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #8b5cf6, #6366f1);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+    }
+
+    .nav-item i {
+      font-size: 22px;
+      width: 30px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item span {
+      margin-left: 20px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar:hover .nav-item span {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-item:hover {
+      background: rgba(139, 92, 246, 0.2);
+      color: #a78bfa;
+      transform: translateX(5px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .nav-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .nav-item.active {
+      background: rgba(139, 92, 246, 0.3);
+      color: #c4b5fd;
+      font-weight: 600;
+      box-shadow: 0 4px 25px rgba(139, 92, 246, 0.4), inset 0 0 20px rgba(139, 92, 246, 0.1);
+    }
+
+    .nav-item.active::before {
+      transform: scaleY(1);
+    }
+
+    .main-content {
+      margin-left: 80px;
+      padding: 40px;
+      position: relative;
+      z-index: 10;
+      transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 100vh;
+    }
+
+    .sidebar:hover ~ .main-content {
+      margin-left: 280px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header h1 {
+      font-size: 56px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      animation: gradientShift 3s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .profile-container {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .avatar-section {
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+      height: fit-content;
+    }
+
+    .avatar-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+      animation: pulseGlow 4s ease infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.6; transform: scale(1.1) rotate(180deg); }
+    }
+
+    .avatar-display {
+      position: relative;
+      margin: 0 auto 30px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(99, 102, 241, 0.3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid rgba(139, 92, 246, 0.5);
+      box-shadow: 0 0 60px rgba(139, 92, 246, 0.5), inset 0 0 40px rgba(139, 92, 246, 0.2);
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar-display:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 80px rgba(139, 92, 246, 0.7), inset 0 0 50px rgba(139, 92, 246, 0.3);
+    }
+
+    .avatar-display img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .avatar-display .avatar-placeholder {
+      font-size: 120px;
+      color: rgba(196, 181, 253, 0.5);
+    }
+
+    .avatar-select-btn {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(99, 102, 241, 0.9));
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 16px;
+      color: white;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+    }
+
+    .avatar-select-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 1), rgba(99, 102, 241, 1));
+    }
+
+    .profile-info {
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 50px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-info::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+      animation: pulseGlow 4s ease infinite;
+    }
+
+    .form-group {
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #c4b5fd;
+      margin-bottom: 12px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 18px 20px;
+      background: rgba(26, 26, 46, 0.6);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 14px;
+      color: #e9d5ff;
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+      background: rgba(26, 26, 46, 0.8);
+    }
+
+    .form-group input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .edit-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(99, 102, 241, 0.9));
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 14px;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      margin-top: 20px;
+    }
+
+    .edit-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .edit-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .edit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 1), rgba(99, 102, 241, 1));
+    }
+
+    .avatar-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .avatar-modal.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .avatar-modal-content {
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .avatar-modal-content h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #a78bfa;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .avatar-option {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid rgba(139, 92, 246, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(26, 26, 46, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: rgba(196, 181, 253, 0.7);
+      overflow: hidden;
+    }
+
+    .avatar-option:hover {
+      transform: scale(1.1);
+      border-color: rgba(139, 92, 246, 0.8);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .avatar-option.selected {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.8);
+      transform: scale(1.05);
+    }
+
+    .avatar-option img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      background: rgba(239, 68, 68, 0.8);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .modal-close:hover {
+      background: rgba(239, 68, 68, 1);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background: rgba(34, 197, 94, 0.9);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(196, 181, 253, 0.6);
+      font-size: 16px;
+      margin-top: 60px;
+      padding: 30px 0;
+    }
+
+    @media (max-width: 1024px) {
+      .profile-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="logo-section">
+        <div class="logo-text">
+          TrinetraX
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="yolo.html" class="nav-item">
+          <i class="fa-solid fa-video"></i>
+          <span>YOLO Camera</span>
+        </a>
+        <a href="map.html" class="nav-item">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Map View</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <i class="fa-solid fa-bell"></i>
+          <span>Alerts</span>
+        </a>
+        <a href="contact.html" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Contact Us</span>
+        </a>
+        <a href="about.html" class="nav-item">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>About Us</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="header">
+      <h1>Profile</h1>
+    </header>
+
+    <div class="profile-container">
+      <!-- Avatar Section -->
+      <div class="avatar-section">
+        <div class="avatar-display" id="avatarDisplay">
+          <div class="avatar-placeholder" id="avatarPlaceholder">
+            <i class="fas fa-user"></i>
+          </div>
+          <img id="avatarImage" src="" alt="Avatar" style="display: none;">
+        </div>
+        <button class="avatar-select-btn" onclick="openAvatarModal()">
+          <i class="fas fa-user-circle"></i> Select Avatar
+        </button>
+      </div>
+
+      <!-- Profile Info Section -->
+      <div class="profile-info">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" value="Siddhant Kumbhare" disabled>
+        </div>
+        <div class="form-group">
+          <label for="role">Role</label>
+          <input type="text" id="role" value="Administrator" disabled>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" value="Siddhantkumbhare8856@gmail.com" disabled>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="text" id="phone" value="8856054086" disabled>
+        </div>
+        <div class="form-group">
+          <label for="institute">Institute</label>
+          <input type="text" id="institute" value="Sardar Patel Institute of Technology, Mumbai" disabled>
+        </div>
+        <button class="edit-btn" id="editBtn">
+          <i class="fas fa-pen-to-square"></i> Edit Profile
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 TrinetraX
+    </footer>
+  </main>
+
+  <!-- Avatar Selection Modal -->
+  <div class="avatar-modal" id="avatarModal">
+    <div class="avatar-modal-content">
+      <h2>Choose Your Avatar</h2>
+      <div class="avatar-grid" id="avatarGrid"></div>
+      <button class="modal-close" onclick="closeAvatarModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">✅ Profile updated successfully</div>
+
+  <script>
+    // Create particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+    createParticles();
+
+    // Avatar options - using emoji/icon avatars
+    const avatarOptions = [
+      { type: 'emoji', value: '👤', name: 'Default' },
+      { type: 'emoji', value: '👨', name: 'Man' },
+      { type: 'emoji', value: '👩', name: 'Woman' },
+      { type: 'emoji', value: '🧑', name: 'Person' },
+      { type: 'emoji', value: '👨‍💼', name: 'Business Man' },
+      { type: 'emoji', value: '👩‍💼', name: 'Business Woman' },
+      { type: 'emoji', value: '👨‍🔬', name: 'Scientist' },
+      { type: 'emoji', value: '👩‍🔬', name: 'Scientist' },
+      { type: 'emoji', value: '👨‍💻', name: 'Developer' },
+      { type: 'emoji', value: '👩‍💻', name: 'Developer' },
+      { type: 'emoji', value: '🦸', name: 'Hero' },
+      { type: 'emoji', value: '🦸‍♀️', name: 'Heroine' },
+      { type: 'emoji', value: '🧙', name: 'Wizard' },
+      { type: 'emoji', value: '🧙‍♀️', name: 'Witch' },
+      { type: 'emoji', value: '🎭', name: 'Performer' },
+      { type: 'emoji', value: '🎨', name: 'Artist' },
+      { type: 'emoji', value: '🎪', name: 'Clown' },
+      { type: 'emoji', value: '🤖', name: 'Robot' },
+      { type: 'emoji', value: '👽', name: 'Alien' },
+      { type: 'emoji', value: '🦄', name: 'Unicorn' },
+      { type: 'emoji', value: '🐱', name: 'Cat' },
+      { type: 'emoji', value: '🐶', name: 'Dog' },
+      { type: 'emoji', value: '🐼', name: 'Panda' },
+      { type: 'emoji', value: '🦁', name: 'Lion' },
+      { type: 'emoji', value: '🐯', name: 'Tiger' }
+    ];
+
+    let selectedAvatar = localStorage.getItem('selectedAvatar') || '👤';
+    let isEditing = false;
+
+    // Initialize avatar display
+    function updateAvatarDisplay(avatar) {
+      const avatarDisplay = document.getElementById('avatarDisplay');
+      const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+      const avatarImage = document.getElementById('avatarImage');
+      
+      if (avatar.startsWith('http') || avatar.startsWith('data:')) {
+        avatarImage.src = avatar;
+        avatarImage.style.display = 'block';
+        avatarPlaceholder.style.display = 'none';
+      } else {
+        avatarPlaceholder.textContent = avatar;
+        avatarImage.style.display = 'none';
+        avatarPlaceholder.style.display = 'block';
+      }
+    }
+
+    // Load saved avatar
+    updateAvatarDisplay(selectedAvatar);
+
+    // Create avatar grid
+    function createAvatarGrid() {
+      const avatarGrid = document.getElementById('avatarGrid');
+      avatarGrid.innerHTML = '';
+      
+      avatarOptions.forEach((avatar, index) => {
+        const avatarOption = document.createElement('div');
+        avatarOption.className = 'avatar-option';
+        if (avatar.value === selectedAvatar) {
+          avatarOption.classList.add('selected');
+        }
+        avatarOption.textContent = avatar.value;
+        avatarOption.title = avatar.name;
+        avatarOption.onclick = () => selectAvatar(avatar.value, avatarOption);
+        avatarGrid.appendChild(avatarOption);
+      });
+    }
+
+    // Select avatar
+    function selectAvatar(avatar, element) {
+      selectedAvatar = avatar;
+      localStorage.setItem('selectedAvatar', avatar);
+      updateAvatarDisplay(avatar);
+      
+      // Update selected state
+      document.querySelectorAll('.avatar-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      element.classList.add('selected');
+      
+      showToast('Avatar updated!');
+    }
+
+    // Open avatar modal
+    function openAvatarModal() {
+      createAvatarGrid();
+      document.getElementById('avatarModal').classList.add('show');
+    }
+
+    // Close avatar modal
+    function closeAvatarModal() {
+      document.getElementById('avatarModal').classList.remove('show');
+    }
+
+    // Close modal on outside click
+    document.getElementById('avatarModal').addEventListener('click', (e) => {
+      if (e.target.id === 'avatarModal') {
+        closeAvatarModal();
+      }
+    });
+
+    // Edit profile functionality
+    const editBtn = document.getElementById('editBtn');
+    const inputs = document.querySelectorAll('input[type="text"], input[type="email"]');
+
+    editBtn.addEventListener('click', () => {
+      isEditing = !isEditing;
+      inputs.forEach(input => {
+        input.disabled = !isEditing;
+      });
+      
+      if (isEditing) {
+        editBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+        editBtn.style.background = 'linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(16, 185, 129, 0.9))';
+      } else {
+        editBtn.innerHTML = '<i class="fas fa-pen-to-square"></i> Edit Profile';
+        editBtn.style.background = 'linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(99, 102, 241, 0.9))';
+        showToast('Profile updated successfully!');
+        
+        // Save to localStorage
+        const profileData = {
+          name: document.getElementById('name').value,
+          role: document.getElementById('role').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          institute: document.getElementById('institute').value
+        };
+        localStorage.setItem('profileData', JSON.stringify(profileData));
+      }
+    });
+
+    // Load saved profile data
+    const savedProfile = localStorage.getItem('profileData');
+    if (savedProfile) {
+      const profileData = JSON.parse(savedProfile);
+      document.getElementById('name').value = profileData.name || 'Siddhant Kumbhare';
+      document.getElementById('role').value = profileData.role || 'Administrator';
+      document.getElementById('email').value = profileData.email || 'Siddhantkumbhare8856@gmail.com';
+      document.getElementById('phone').value = profileData.phone || '8856054086';
+      document.getElementById('institute').value = profileData.institute || 'Sardar Patel Institute of Technology, Mumbai';
+    }
+
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

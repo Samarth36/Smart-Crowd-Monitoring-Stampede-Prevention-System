@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - TrinetraX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      background-image: 
+        radial-gradient(at 20% 30%, rgba(120, 119, 198, 0.15) 0px, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 40% 20%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+        linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+      animation: backgroundShift 15s ease infinite;
+      z-index: 0;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+      animation: float 20s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.8; }
+      50% { transform: translateY(-100vh) translateX(100px) rotate(360deg) scale(1.5); opacity: 0.6; }
+      90% { opacity: 0.8; }
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 80px;
+      height: 100vh;
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid rgba(139, 92, 246, 0.3);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      overflow: hidden;
+      box-shadow: 4px 0 40px rgba(0, 0, 0, 0.5), inset -1px 0 0 rgba(139, 92, 246, 0.1);
+    }
+
+    .sidebar:hover {
+      width: 280px;
+    }
+
+    .sidebar-content {
+      padding: 30px 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-section {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.4;
+      text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .sidebar:hover .logo-text {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-menu {
+      flex: 1;
+      padding: 0 15px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .nav-menu::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .nav-menu::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 16px 20px;
+      margin: 8px 0;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #8b5cf6, #6366f1);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+    }
+
+    .nav-item i {
+      font-size: 22px;
+      width: 30px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item span {
+      margin-left: 20px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar:hover .nav-item span {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-item:hover {
+      background: rgba(139, 92, 246, 0.2);
+      color: #a78bfa;
+      transform: translateX(5px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .nav-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .nav-item.active {
+      background: rgba(139, 92, 246, 0.3);
+      color: #c4b5fd;
+      font-weight: 600;
+      box-shadow: 0 4px 25px rgba(139, 92, 246, 0.4), inset 0 0 20px rgba(139, 92, 246, 0.1);
+    }
+
+    .nav-item.active::before {
+      transform: scaleY(1);
+    }
+
+    .main-content {
+      margin-left: 80px;
+      padding: 40px;
+      position: relative;
+      z-index: 10;
+      transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar:hover ~ .main-content {
+      margin-left: 280px;
+    }
+
+    .page-header {
+      margin-bottom: 50px;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header h1 {
+      font-size: 56px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      animation: gradientShift 3s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .page-header p {
+      font-size: 22px;
+      color: rgba(196, 181, 253, 0.8);
+      line-height: 1.6;
+    }
+
+    .content-card {
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: fadeInUp 0.8s ease backwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+      animation: pulseGlow 4s ease infinite;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.6; transform: scale(1.1) rotate(180deg); }
+    }
+
+    .content-card h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #a78bfa;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 20px rgba(139, 92, 246, 0.5);
+    }
+
+    .content-card p {
+      font-size: 18px;
+      color: rgba(196, 181, 253, 0.9);
+      line-height: 1.8;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .content-card b {
+      color: #c4b5fd;
+      font-weight: 700;
+    }
+
+    .preview-box {
+      background: rgba(139, 92, 246, 0.15);
+      border: 2px dashed rgba(139, 92, 246, 0.4);
+      border-radius: 20px;
+      height: 300px;
+      width: 90%;
+      margin: 30px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: #a78bfa;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .preview-box:hover {
+      background: rgba(139, 92, 246, 0.25);
+      border-color: rgba(139, 92, 246, 0.6);
+      transform: scale(1.02);
+    }
+
+    .tech-list {
+      list-style: none;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tech-list li {
+      font-size: 18px;
+      color: rgba(196, 181, 253, 0.9);
+      line-height: 2.5;
+      padding-left: 30px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .tech-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #8b5cf6;
+      font-size: 20px;
+    }
+
+    .tech-list li:hover {
+      color: #c4b5fd;
+      transform: translateX(5px);
+    }
+
+    .tech-list b {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    .team-section {
+      background: rgba(26, 26, 46, 0.7);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: fadeInUp 0.8s ease backwards;
+      animation-delay: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+      animation: pulseGlow 4s ease infinite;
+    }
+
+    .team-section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #a78bfa;
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 20px rgba(139, 92, 246, 0.5);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .team-card {
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 20px;
+      padding: 35px;
+      text-align: center;
+      transition: all 0.4s ease;
+      color: #c4b5fd;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4);
+      border-color: rgba(139, 92, 246, 0.6);
+      background: rgba(139, 92, 246, 0.3);
+    }
+
+    .team-card h3 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin-bottom: 15px;
+    }
+
+    .team-card p {
+      font-size: 18px;
+      color: rgba(196, 181, 253, 0.8);
+      margin-bottom: 15px;
+    }
+
+    .team-card a {
+      color: #a78bfa;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .team-card a:hover {
+      color: #c4b5fd;
+      text-decoration: underline;
+    }
+
+    .mentor-section {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(99, 102, 241, 0.3));
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 40px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      animation: fadeInUp 0.8s ease backwards;
+      animation-delay: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mentor-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+      animation: pulseGlow 4s ease infinite;
+    }
+
+    .mentor-section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #a78bfa;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 20px rgba(139, 92, 246, 0.5);
+    }
+
+    .mentor-section p {
+      font-size: 24px;
+      color: #c4b5fd;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(196, 181, 253, 0.6);
+      font-size: 18px;
+      margin-top: 60px;
+      padding: 30px 0;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 280px;
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="logo-section">
+        <div class="logo-text">
+        TrinetraX
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="yolo.html" class="nav-item">
+          <i class="fa-solid fa-video"></i>
+          <span>YOLO Camera</span>
+        </a>
+        <a href="map.html" class="nav-item">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Map View</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <i class="fa-solid fa-bell"></i>
+          <span>Alerts</span>
+        </a>
+        <a href="contact.html" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Contact Us</span>
+        </a>
+        <a href="about.html" class="nav-item active">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>About Us</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <h1>About TrinetraX</h1>
+      <p>An Intelligent IoT & AI-Based Platform for Real-Time Crowd Monitoring, Prediction, and Safety Management</p>
+    </header>
+
+    <section class="content-card" data-aos="fade-up" data-aos-duration="1500">
+      <h2>📘 Project Overview</h2>
+      <p>
+        <b>TrinetraX</b> is an advanced IoT-integrated solution designed to monitor, analyze, and predict crowd behavior in real time.  
+        It ensures safe and efficient management of large gatherings at temples, events, and public areas. The system uses <b>AI-driven YOLO detection</b> and <b>IoT sensors</b> to provide instant insights.
+      </p>
+
+      <div class="preview-box">
+        Crowd Monitoring Dashboard Preview
+      </div>
+
+      <p>
+        Powered by <b>STM32 microcontroller</b> for sensor interfacing and <b>Firebase Firestore</b> for cloud connectivity,  
+        the platform visualizes real-time crowd density, environment metrics, and prediction-based alerts.  
+        <b>YOLOv5 AI</b> detects and counts individuals, highlighting crowd surges with early alerts for proactive action.
+      </p>
+
+      <div class="preview-box">
+        YOLO Camera Live Detection Example
+      </div>
+    </section>
+
+    <section class="content-card" data-aos="fade-up" data-aos-duration="1500">
+      <h2>💡 Technology Stack</h2>
+      <ul class="tech-list">
+        <li><b>Embedded:</b> STM32 Microcontroller for sensor input</li>
+        <li><b>AI Model:</b> YOLOv5 for person detection</li>
+        <li><b>Database:</b> Firebase Firestore for real-time cloud sync</li>
+        <li><b>Frontend:</b> HTML, Tailwind CSS, Chart.js, JavaScript</li>
+        <li><b>Communication:</b> Wi-Fi based IoT data transfer</li>
+        <li><b>Alerts:</b> Predictive warnings based on crowd surge trends</li>
+      </ul>
+    </section>
+
+    <section class="team-section" data-aos="fade-up" data-aos-duration="1500">
+      <h2>👩‍💻 Our Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <h3>Samarth Pawar</h3>
+          <p>B.Tech (EXTC), 3rd Year</p>
+          <a href="mailto:samarthpawar046@gmail.com">
+            samarthpawar046@gmail.com
+          </a>
+        </div>
+
+        <div class="team-card">
+          <h3>Siddhant Kumbhare</h3>
+          <p>B.Tech (EXTC), 3rd Year</p>
+          <a href="mailto:siddhant.kumbare23@spit.ac.in">
+            siddhant.kumbare23@spit.ac.in
+          </a>
+        </div>
+
+        <div class="team-card">
+          <h3>Neel Patil</h3>
+          <p>B.Tech (EXTC), 3rd Year</p>
+          <a href="mailto:neel.patil24@spit.ac.in">
+            neel.patil24@spit.ac.in
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mentor-section" data-aos="fade-up" data-aos-duration="1500">
+      <h2>Guided by</h2>
+      <p>Dr. Deepak Karia</p>
+      <p>Department of Electronics & Telecommunication Engineering, SPIT Mumbai</p>
+    </section>
+
+    <footer>
+      © 2025 TrinetraX
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1500,
+      once: true
+    });
+
+    // Create particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+    createParticles();
+  </script>
+</body>
+</html>

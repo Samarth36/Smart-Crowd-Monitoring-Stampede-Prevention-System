@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map View - TrinetraX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      background-image: 
+        radial-gradient(at 20% 30%, rgba(120, 119, 198, 0.15) 0px, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 40% 20%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+        linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+      animation: backgroundShift 15s ease infinite;
+      z-index: 0;
+    }
+    @keyframes backgroundShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+      animation: float 20s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.8; }
+      50% { transform: translateY(-100vh) translateX(100px) rotate(360deg) scale(1.5); opacity: 0.6; }
+      90% { opacity: 0.8; }
+    }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 80px;
+      height: 100vh;
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid rgba(139, 92, 246, 0.3);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      overflow: hidden;
+      box-shadow: 4px 0 40px rgba(0, 0, 0, 0.5), inset -1px 0 0 rgba(139, 92, 246, 0.1);
+    }
+    .sidebar:hover { width: 280px; }
+    .sidebar-content {
+      padding: 30px 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-section {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.4;
+      text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+    }
+    .sidebar:hover .logo-text {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .nav-menu {
+      flex: 1;
+      padding: 0 15px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .nav-menu::-webkit-scrollbar {
+      width: 4px;
+    }
+    .nav-menu::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 16px 20px;
+      margin: 8px 0;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #8b5cf6, #6366f1);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+    }
+    .nav-item i {
+      font-size: 22px;
+      width: 30px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .nav-item span {
+      margin-left: 20px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar:hover .nav-item span {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .nav-item:hover {
+      background: rgba(139, 92, 246, 0.2);
+      color: #a78bfa;
+      transform: translateX(5px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+    .nav-item:hover::before { transform: scaleY(1); }
+    .nav-item.active {
+      background: rgba(139, 92, 246, 0.3);
+      color: #c4b5fd;
+      font-weight: 600;
+      box-shadow: 0 4px 25px rgba(139, 92, 246, 0.4), inset 0 0 20px rgba(139, 92, 246, 0.1);
+    }
+    .nav-item.active::before { transform: scaleY(1); }
+    .main-content {
+      margin-left: 80px;
+      padding: 40px;
+      position: relative;
+      z-index: 10;
+      transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar:hover ~ .main-content {
+      margin-left: 280px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      animation: fadeInDown 0.6s ease;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header h1 {
+      font-size: 48px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      animation: gradientShift 3s ease infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+    .btn-profile {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.8);
+      color: white;
+    }
+    .map-zone-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .map-card {
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 35px;
+      animation: fadeInUp 0.8s ease backwards;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: all 0.4s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .map-card:hover {
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+    }
+    .map-card h3 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 25px;
+    }
+    #map {
+      height: 750px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+    .zone-card {
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 30px;
+      color: white;
+      transition: all 0.4s ease;
+      animation: fadeInUp 0.8s ease backwards;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .zone-card:nth-child(1) { animation-delay: 0.1s; }
+    .zone-card:nth-child(2) { animation-delay: 0.2s; }
+    .zone-card:nth-child(3) { animation-delay: 0.3s; }
+    .zone-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .zone-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .zone-card p {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    .zone-card b {
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .alerts-section {
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 35px;
+      margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease backwards;
+      animation-delay: 0.4s;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .alerts-section h3 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .alert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .alert-box {
+      background: rgba(26, 26, 46, 0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      color: white;
+      transition: all 0.4s ease;
+    }
+    .alert-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+      border-color: rgba(139, 92, 246, 0.6);
+    }
+    .alert-box h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .alert-box p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    footer {
+      text-align: center;
+      color: rgba(196, 181, 253, 0.6);
+      font-size: 16px;
+      margin-top: 60px;
+      padding: 30px 0;
+    }
+    @media (max-width: 1024px) {
+      .map-zone-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 280px;
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="logo-section">
+        <div class="logo-text">
+          TrinetraX
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="yolo.html" class="nav-item">
+          <i class="fa-solid fa-video"></i>
+          <span>YOLO Camera</span>
+        </a>
+        <a href="map.html" class="nav-item active">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Map View</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <i class="fa-solid fa-bell"></i>
+          <span>Alerts</span>
+        </a>
+        <a href="contact.html" class="nav-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Contact Us</span>
+        </a>
+        <a href="about.html" class="nav-item">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>About Us</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="header">
+      <h1>Live Map & Zone Monitoring</h1>
+      <div style="display: flex; gap: 15px;">
+        <button onclick="window.location.href='profile.html'" class="btn btn-profile">
+          <i class="fa-solid fa-user"></i> Profile
+        </button>
+        <button id="logoutBtn" class="btn btn-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <div class="map-zone-grid">
+      <div class="map-card">
+        <h3>Real-Time Map Overview</h3>
+        <div id="map"></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div id="zone1" class="zone-card">
+          <h3><i class="fa-solid fa-building"></i> Zone 1: Main Hall</h3>
+          <p>Density: <b id="densityText">Low (0%)</b></p>
+          <p>Current Count: <span id="countText">0</span></p>
+        </div>
+        <div class="zone-card" style="background: linear-gradient(135deg, rgba(234, 179, 8, 0.9), rgba(250, 204, 21, 0.9));">
+          <h3><i class="fa-solid fa-person-walking"></i> Zone 2: Queue Area</h3>
+          <p>Density: <b>Medium (48%)</b></p>
+          <p>Last Updated: 2 min ago</p>
+        </div>
+        <div class="zone-card" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.9), rgba(239, 68, 68, 0.9));">
+          <h3><i class="fa-solid fa-door-open"></i> Entrance/Exit</h3>
+          <p>Density: <b>High (82%)</b></p>
+          <p>Last Updated: Just now</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerts-section">
+      <h3><i class="fa-solid fa-bell"></i> Active Alerts & Notifications</h3>
+      <div class="alert-grid">
+        <div id="alertBox" class="alert-box" style="background: linear-gradient(135deg, rgba(21, 128, 61, 0.9), rgba(34, 197, 94, 0.9));">
+          <h4><i class="fa-solid fa-check"></i> All Systems Stable</h4>
+          <p>Monitoring Active</p>
+        </div>
+        <div class="alert-box" style="background: linear-gradient(135deg, rgba(234, 179, 8, 0.9), rgba(250, 204, 21, 0.9));">
+          <h4><i class="fa-solid fa-bell"></i> AI Monitoring</h4>
+          <p>Predictive Analysis Running</p>
+        </div>
+        <div class="alert-box" style="background: linear-gradient(135deg, rgba(21, 128, 61, 0.9), rgba(34, 197, 94, 0.9));">
+          <h4><i class="fa-solid fa-signal"></i> Network Stable</h4>
+          <p>Connected to IoT Node</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 TrinetraX
+    </footer>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 20;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+    createParticles();
+
+    const firebaseConfig = {
+      databaseURL: "https://dashboard-7ded7-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const countRef = db.ref("liveData/peopleCount");
+    const latRef = db.ref("liveData/lat");
+    const lngRef = db.ref("liveData/lng");
+
+    const FALLBACK = { lat: 19.122946, lng: 72.836076, zoom: 18 };
+
+    const map = L.map('map').setView([FALLBACK.lat, FALLBACK.lng], FALLBACK.zoom);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker = L.circleMarker([FALLBACK.lat, FALLBACK.lng], {
+      color: "green", fillColor: "green", fillOpacity: 0.9, radius: 20
+    }).addTo(map);
+    marker.bindPopup(`<b>Main Hall</b><br>Awaiting live data`).openPopup();
+
+    let latestCoords = { lat: FALLBACK.lat, lng: FALLBACK.lng };
+    latRef.on("value", s => { const v = parseFloat(s.val()); if (!isNaN(v)) latestCoords.lat = v; });
+    lngRef.on("value", s => { const v = parseFloat(s.val()); if (!isNaN(v)) latestCoords.lng = v; });
+
+    countRef.on("value", snap => {
+      const count = snap.val() ?? 0;
+      const densityText = document.getElementById("densityText");
+      const countText = document.getElementById("countText");
+      const zone1 = document.getElementById("zone1");
+      const alertBox = document.getElementById("alertBox");
+
+      countText.textContent = count;
+
+      let density, colorFrom, colorTo, markerColor, alertMsg, alertIcon;
+      if (count <= 10) {
+        density = `Low (${count * 3}%)`; colorFrom = "#15803d"; colorTo = "#22c55e"; markerColor = "green";
+        alertMsg = "All Systems Stable"; alertIcon = "fa-check";
+      } else if (count <= 30) {
+        density = `Medium (${count * 2}%)`; colorFrom = "#eab308"; colorTo = "#facc15"; markerColor = "orange";
+        alertMsg = "Moderate Crowd - Monitor Area"; alertIcon = "fa-triangle-exclamation";
+      } else {
+        density = `High (${count * 2}%)`; colorFrom = "#dc2626"; colorTo = "#ef4444"; markerColor = "red";
+        alertMsg = "⚠ Main Hall Overcrowded"; alertIcon = "fa-triangle-exclamation";
+      }
+
+      densityText.textContent = density;
+      zone1.style.background = `linear-gradient(135deg, ${colorFrom}, ${colorTo})`;
+      alertBox.innerHTML = `<h4><i class="fa-solid ${alertIcon}"></i> ${alertMsg}</h4><p>Live Status Updated</p>`;
+      alertBox.style.background = `linear-gradient(135deg, ${colorFrom}, ${colorTo})`;
+
+      map.removeLayer(marker);
+      marker = L.circleMarker(
+        [latestCoords.lat || FALLBACK.lat, latestCoords.lng || FALLBACK.lng],
+        { color: markerColor, fillColor: markerColor, fillOpacity: 0.9, radius: 20 }
+      ).addTo(map);
+      marker.bindPopup(`<b>Main Hall</b><br>${density}<br>Count: ${count}`).openPopup();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (typeof firebase !== "undefined" && firebase.auth) {
+        firebase.auth().signOut().finally(() => window.location.href = "login.html");
+      } else window.location.href = "login.html";
+    });
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
