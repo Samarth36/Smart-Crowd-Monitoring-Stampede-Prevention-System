@@ -1,5 +1,3 @@
-# Smart-Crowd-Monitoring-Stampede-Prevention-System
-IoT-based smart system for real-time crowd monitoring and stampede prevention using sensors, analytics, and live dashboard
 # 🚨 Smart Crowd Monitoring and Stampede Prevention System
 
 ## 📌 Description
@@ -99,8 +97,15 @@ Web Dashboard + Alerts
 ---
 
 ## 📷 Output
+<img width="1746" height="911" alt="image" src="https://github.com/user-attachments/assets/d0a22f25-2945-4d57-b80b-677529ec020b" />
+<img width="1918" height="777" alt="image" src="https://github.com/user-attachments/assets/66e03467-c42b-4faa-ba13-e778a2b53bc4" />
+<img width="1896" height="877" alt="image" src="https://github.com/user-attachments/assets/2cb5d3d5-6dff-4dd1-b01a-f5f753bdc3f8" />
+<img width="1906" height="849" alt="image" src="https://github.com/user-attachments/assets/cc7cd19c-5ec0-4af6-bc51-529179570e2b" />
+<img width="1901" height="857" alt="image" src="https://github.com/user-attachments/assets/b37f266d-71c6-46e1-b7fb-8a577333ebf2" />
+<img width="1905" height="784" alt="image" src="https://github.com/user-attachments/assets/168a3613-93b4-429e-a3a8-a4cf6ac805fb" />
 
-(Add screenshots in images folder)
+
+
 
 ---
 
